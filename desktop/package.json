@@ -1,7 +1,7 @@
 {
   "name": "personal-finance-desktop",
   "productName": "Personal Finance",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "license": "GPL-3.0-only",
   "description": "Personal Finance by AwqsDevelopment: a free, private, manual-entry money app.",
   "author": "AwqsDevelopment",
@@ -26,7 +26,7 @@
   "build": {
     "appId": "com.awqsdevelopment.personalfinance",
     "productName": "Personal Finance",
-    "copyright": "Copyright \u00a9 2026 AwqsDevelopment. Licensed under GPL-3.0.",
+    "copyright": "Copyright © 2026 AwqsDevelopment. Licensed under GPL-3.0.",
     "asar": false,
     "directories": {
       "output": "release",
