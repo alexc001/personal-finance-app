@@ -1,0 +1,79 @@
+{
+  "name": "personal-finance-desktop",
+  "productName": "Personal Finance",
+  "version": "1.0.3",
+  "license": "GPL-3.0-only",
+  "description": "Personal Finance by AwqsDevelopment: a free, private, manual-entry money app.",
+  "author": "AwqsDevelopment",
+  "private": true,
+  "type": "module",
+  "main": "main.mjs",
+  "scripts": {
+    "bundle": "node scripts/bundle.mjs",
+    "start": "npm run bundle && electron .",
+    "dist": "npm run bundle && electron-builder --win nsis portable",
+    "dist:dir": "npm run bundle && electron-builder --dir",
+    "version:patch": "npm version patch --no-git-tag-version"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.1"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2"
+  },
+  "build": {
+    "appId": "com.awqsdevelopment.personalfinance",
+    "productName": "Personal Finance",
+    "copyright": "Copyright \u00a9 2026 AwqsDevelopment. Licensed under GPL-3.0.",
+    "asar": false,
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.mjs",
+      "splash.html",
+      "app/server.mjs",
+      "build/icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "app/web",
+        "to": "web"
+      },
+      {
+        "from": "app/drizzle",
+        "to": "drizzle"
+      },
+      {
+        "from": "../LICENSE",
+        "to": "LICENSE.txt"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "artifactName": "Personal Finance ${version} ${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Personal Finance",
+      "artifactName": "Personal Finance Setup ${version}.${ext}",
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh"
+    },
+    "portable": {
+      "artifactName": "Personal Finance ${version} Portable.${ext}"
+    },
+    "linux": {
+      "target": "dir",
+      "icon": "build/icon.png"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:" />
+<title>Personal Finance</title>
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; -webkit-user-select: none; user-select: none; }
+  body { font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif; color: #eef3fb; display: grid; place-items: center; -webkit-app-region: drag; }
+  .card {
+    position: relative; width: 440px; height: 300px; box-sizing: border-box; padding: 34px 34px 28px; border-radius: 22px; overflow: hidden;
+    background:
+      radial-gradient(90% 120% at 0% 0%, rgba(59,130,246,.55) 0%, transparent 60%),
+      radial-gradient(80% 110% at 100% 100%, rgba(139,92,246,.40) 0%, transparent 60%),
+      #0d1418;
+    border: 1px solid rgba(255,255,255,.10);
+    display: flex; flex-direction: column;
+    animation: rise .45s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+  .stars { position: absolute; inset: 0; pointer-events: none; opacity: .55;
+    background-image: radial-gradient(1px 1px at 20% 30%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 70% 20%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 85% 60%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 40% 75%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 60% 45%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 12% 82%, #fff 50%, transparent 51%);
+    animation: twinkle 4s ease-in-out infinite alternate; }
+  @keyframes twinkle { to { opacity: .25; } }
+  .brand { display: flex; align-items: center; gap: 14px; position: relative; }
+  .mark { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center;
+    background: linear-gradient(135deg, #5b9dff, #7c5cff); box-shadow: 0 10px 30px -8px rgba(91,157,255,.8); }
+  .mark svg { animation: draw 1.4s ease-out both; stroke-dasharray: 40; }
+  @keyframes draw { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+  h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
+  .by { font-size: 13px; opacity: .65; margin-top: 2px; }
+  .grow { flex: 1; }
+  .status { position: relative; font-size: 14px; opacity: .85; margin-bottom: 10px; display: flex; justify-content: space-between; }
+  .pct { font-variant-numeric: tabular-nums; opacity: .7; }
+  .bar { position: relative; height: 8px; border-radius: 8px; background: rgba(255,255,255,.10); overflow: hidden; }
+  .fill { height: 100%; width: 0%; border-radius: 8px; background: linear-gradient(90deg, #5b9dff, #8b7bff, #34d399); background-size: 200% 100%;
+    animation: flow 2.2s linear infinite; transition: width .35s ease-out; }
+  @keyframes flow { to { background-position: -200% 0; } }
+  .foot { position: relative; margin-top: 14px; font-size: 11.5px; opacity: .5; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+  <div class="card" role="status" aria-live="polite">
+    <div class="stars"></div>
+    <div class="brand">
+      <div class="mark">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-6 4 3 7-9" /></svg>
+      </div>
+      <div><h1>Personal Finance</h1><div class="by">by AwqsDevelopment</div></div>
+    </div>
+    <div class="grow"></div>
+    <div class="status"><span id="label">Starting up…</span><span class="pct" id="pct">0%</span></div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="foot"><span>Your data stays on this computer</span><span id="ver"></span></div>
+  </div>
+<script>
+  // The bar eases toward the latest step and creeps forward on its own between steps,
+  // so it never looks stuck while the database opens.
+  let shown = 0, target = 3;
+  const fill = document.getElementById('fill'), pct = document.getElementById('pct'), label = document.getElementById('label');
+  const v = new URLSearchParams(location.search).get('v');
+  if (v) document.getElementById('ver').textContent = 'v' + v;
+  window.setStep = (text, p) => { label.textContent = text + (p < 100 ? '…' : ''); target = Math.max(target, Math.min(100, p)); };
+  setInterval(() => {
+    const cap = target >= 100 ? 100 : Math.min(target + 8, 97);
+    shown += (target > shown ? (target - shown) * 0.25 : (cap - shown) * 0.02);
+    shown = Math.min(shown, cap);
+    fill.style.width = shown.toFixed(1) + '%';
+    pct.textContent = Math.round(shown) + '%';
+  }, 60);
+</script>
+</body>
+</html>
