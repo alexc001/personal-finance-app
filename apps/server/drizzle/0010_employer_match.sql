@@ -1,1 +1,0 @@
-ALTER TABLE "accounts" ADD COLUMN "employer_match" text;
